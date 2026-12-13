@@ -45,27 +45,27 @@ SUBSYSTEM_DEF(sounds)
 	if(using != TRUE)		// datum channel
 		using_channels_by_datum[using] -= channel
 		if(!length(using_channels_by_datum[using]))
-			using_channels_by_datum -= using
+			stop_tracking_datum(using)
 	free_channel(channel)
 
 /// Frees all the channels a datum is using.
-/datum/controller/subsystem/sounds/proc/free_datum_channels(datum/D)
-	var/list/L = using_channels_by_datum[D]
+/datum/controller/subsystem/sounds/proc/free_datum_channels(datum/channel_owner)
+	var/list/L = using_channels_by_datum[channel_owner]
 	if(!L)
 		return
 	for(var/channel in L)
 		using_channels -= num2text(channel)
 		free_channel(channel)
-	using_channels_by_datum -= D
+	stop_tracking_datum(channel_owner)
 
 /// Frees all datumless channels
 /datum/controller/subsystem/sounds/proc/free_datumless_channels()
 	free_datum_channels(DATUMLESS)
 
-/// NO AUTOMATIC CLEANUP - If you use this, you better manually free it later! Returns an integer for channel.
-/datum/controller/subsystem/sounds/proc/reserve_sound_channel_datumless()
+/// Reserve a sound channel. Free it later with free_sound_channel()
+/datum/controller/subsystem/sounds/proc/reserve_sound_channel()
 	. = reserve_channel()
-	if(!.)		//oh no..
+	if(!.) //oh no..
 		return FALSE
 	var/text_channel = num2text(.)
 	using_channels[text_channel] = DATUMLESS
@@ -73,31 +73,34 @@ SUBSYSTEM_DEF(sounds)
 	using_channels_by_datum[DATUMLESS] += .
 
 /// Reserves a channel for a datum. Automatic cleanup only when the datum is deleted. Returns an integer for channel.
-/datum/controller/subsystem/sounds/proc/reserve_sound_channel(datum/D)
-	if(!D)		//i don't like typechecks but someone will fuck it up
+/datum/controller/subsystem/sounds/proc/reserve_sound_channel_for_datum(datum/channel_owner)
+	if(!channel_owner) //i don't like typechecks but someone will fuck it up
 		CRASH("Attempted to reserve sound channel without datum using the managed proc.")
 	.= reserve_channel()
 	if(!.)
-		return FALSE
+		CRASH("No more sound channels can be reserved")
 	var/text_channel = num2text(.)
-	using_channels[text_channel] = D
-	LAZYINITLIST(using_channels_by_datum[D])
-	using_channels_by_datum[D] += .
+	using_channels[text_channel] = channel_owner
+	LAZYINITLIST(using_channels_by_datum[channel_owner])
+	using_channels_by_datum[channel_owner] += .
+
+	if(length(using_channels_by_datum[channel_owner]) == 1)
+		RegisterSignal(channel_owner, COMSIG_QDELETING, PROC_REF(tracked_datum_deleted))
 
 /**
-  * Reserves a channel and updates the datastructure. Private proc.
-  */
+ * Reserves a channel and updates the datastructure. Private proc.
+ */
 /datum/controller/subsystem/sounds/proc/reserve_channel()
 	PRIVATE_PROC(TRUE)
-	if(channel_reserve_high <= random_channels_min)		// out of channels
+	if(channel_reserve_high <= random_channels_min) // out of channels
 		return
 	var/channel = channel_list[channel_reserve_high]
 	reserved_channels[num2text(channel)] = channel_reserve_high--
 	return channel
 
 /**
-  * Frees a channel and updates the datastructure. Private proc.
-  */
+ * Frees a channel and updates the datastructure. Private proc.
+ */
 /datum/controller/subsystem/sounds/proc/free_channel(number)
 	PRIVATE_PROC(TRUE)
 	var/text_channel = num2text(number)
@@ -112,7 +115,7 @@ SUBSYSTEM_DEF(sounds)
 	// now, an existing reserved channel will likely (exception: unreserving last reserved channel) be at index
 	// get it, and update position.
 	var/text_reserved = num2text(channel_list[index])
-	if(!reserved_channels[text_reserved])				//if it isn't already reserved make sure we don't accidently mistakenly put it on reserved list!
+	if(!reserved_channels[text_reserved]) //if it isn't already reserved make sure we don't accidently mistakenly put it on reserved list!
 		return
 	reserved_channels[text_reserved] = index
 
@@ -131,5 +134,19 @@ SUBSYSTEM_DEF(sounds)
 /// How many channels we have left.
 /datum/controller/subsystem/sounds/proc/available_channels_left()
 	return length(channel_list) - random_channels_min
+
+/// Call to free all channels reserved by a datum.
+/datum/controller/subsystem/sounds/proc/stop_tracking_datum(datum/channel_owner)
+	PRIVATE_PROC(TRUE)
+
+	using_channels_by_datum -= channel_owner
+	UnregisterSignal(channel_owner, COMSIG_QDELETING)
+
+/// Handles a tracked datum being deleted, automatically freeing the channels.
+/datum/controller/subsystem/sounds/proc/tracked_datum_deleted(datum/source)
+	SIGNAL_HANDLER
+	PRIVATE_PROC(TRUE)
+
+	free_datum_channels(source)
 
 #undef DATUMLESS
