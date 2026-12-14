@@ -20,9 +20,7 @@
  * cert <file> key <file> - serve HTTPS. Browsers only allow the mic on https or localhost,
  *   so players connecting remotely need this (or a reverse proxy in front that does TLS, see trust-proxy).
  *
- * trust-proxy <bool> - take the sender's IP from the X-Forwarded-For header. Only use
- *   this behind a reverse proxy (nginx, Cloudflare...) that sets the
- *   header, otherwise anyone can claim any IP.
+ * trust-proxy <bool> - take the sender's IP from the X-Forwarded-For header
  */
 
 const fs = require('fs');
