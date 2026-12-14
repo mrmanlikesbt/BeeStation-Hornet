@@ -148,7 +148,7 @@ SUBSYSTEM_DEF(voip)
 	speaker_mob.talking_overlay_timer = addtimer(CALLBACK(speaker_mob, TYPE_PROC_REF(/atom, cut_overlay), GLOB.voip_talking_appearance), 0.5 SECONDS, TIMER_STOPPABLE | TIMER_DELETE_ME)
 
 	// Actually play the audio
-	var/list/listeners = get_hearers_in_view(VOIP_RANGE, source_turf) //- speaker_mob
+	var/list/listeners = get_hearers_in_view(VOIP_RANGE, source_turf) - speaker_mob
 	play_chunk(chunk_path, listeners, source_turf)
 
 /// Actually plays the chunk
