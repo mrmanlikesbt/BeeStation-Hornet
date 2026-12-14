@@ -155,15 +155,19 @@ SUBSYSTEM_DEF(voip)
 /datum/voip_session/proc/play_chunk(chunk_path, list/listeners, turf/source_turf)
 	PRIVATE_PROC(TRUE)
 
+	var/chunk
 	for(var/mob/listener in listeners)
 		if(!listener.client || !listener.can_hear())
 			continue
+
+		// Only load it into the rsc if there are actually people to hear us
+		chunk ||= fcopy_rsc(chunk_path)
 
 		listener.playsound_local(
 			source_turf,
 			vol = 100,
 			channel = reserved_channel,
-			sound_to_use = sound(chunk_path, repeat = FALSE),
+			sound_to_use = sound(chunk, repeat = FALSE),
 			volume_preference = /datum/preference/numeric/volume/voip,
 			wait = TRUE,
 		)
