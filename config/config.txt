@@ -648,3 +648,9 @@ TGUI_MAX_CHUNK_COUNT 32
 ## This handles stuff like sending runtimes to chat, muting lobby music, etc.
 ## Only enable in a test environment. Never on the live server.
 MIMIC_DEBUGGER
+
+## The URL of the voice chat middleman server to point players to
+VOIP_SERVER http://localhost:8765
+
+## Enable/disable voice chat
+ENABLE_VOIP

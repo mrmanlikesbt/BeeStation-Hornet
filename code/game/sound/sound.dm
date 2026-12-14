@@ -132,6 +132,7 @@
  * * distance_multiplier - Default 1, multiplies the maximum distance of our sound
  * * use_reverb - bool default TRUE, determines if our sound has reverb
  * * volume_preference - Optional: Will be checked to modify the volume of the sound.
+ * * wait - Optional: If this sound be added to the queue or not.
  */
 /mob/proc/playsound_local(
 	turf/turf_source,
@@ -148,13 +149,14 @@
 	distance_multiplier = 1,
 	use_reverb = TRUE,
 	volume_preference,
+	wait = FALSE,
 )
 	if(!client || !can_hear())
 		return
 
 	sound_to_use ||= sound(get_sfx(soundin))
 
-	sound_to_use.wait = 0 //No queue
+	sound_to_use.wait = wait
 	sound_to_use.channel = channel || SSsounds.random_available_channel()
 	sound_to_use.volume = vol
 

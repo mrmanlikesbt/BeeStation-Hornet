@@ -581,77 +581,79 @@ GLOBAL_LIST_INIT(available_random_trauma_list, list(
 // Mob Overlays Indexes
 /// Total number of layers for mob overlays
 /// KEEP THIS UP-TO-DATE OR SHIT WILL BREAK
-#define TOTAL_LAYERS 37
+#define TOTAL_LAYERS 38
 /// Mutations layer - Tk headglows, cold resistance glow, etc
-#define MUTATIONS_LAYER 36
+#define MUTATIONS_LAYER 37
 /// Certain mutantrace features (tail when looking south) that must appear behind the body parts
-#define BODY_BEHIND_LAYER 35
+#define BODY_BEHIND_LAYER 36
 /// Layer for bodyparts that should appear behind every other bodypart - Mostly, legs when facing WEST or EAST
-#define BODYPARTS_LOW_LAYER 34
+#define BODYPARTS_LOW_LAYER 35
 /// Initially "AUGMENTS", this was repurposed to be a catch-all bodyparts flag
-#define BODYPARTS_LAYER 33
+#define BODYPARTS_LAYER 34
 /// certain mutantrace features (snout, body markings) that must appear above the body parts
-#define BODY_ADJ_LAYER 32
+#define BODY_ADJ_LAYER 33
 /// Underwear, undershirts, socks
-#define BODY_LAYER 31
+#define BODY_LAYER 32
 /// Eyes and eyelids
-#define EYES_LAYER 30
+#define EYES_LAYER 31
 /// mutations that should appear above body, body_adj and bodyparts layer (e.g. laser eyes)
-#define FRONT_MUTATIONS_LAYER 29
+#define FRONT_MUTATIONS_LAYER 30
 /// damage indicators (cuts and burns)
-#define DAMAGE_LAYER 28
+#define DAMAGE_LAYER 29
 /// Jumpsuit clothing layer
-#define UNIFORM_LAYER 27
+#define UNIFORM_LAYER 28
 /// ID card layer
-#define ID_LAYER 26
+#define ID_LAYER 27
 /// Layer for bodyparts that should appear above every other bodypart - Currently only used for hands
-#define BODYPARTS_HIGH_LAYER 25
+#define BODYPARTS_HIGH_LAYER 26
 /// Gloves layer
-#define GLOVES_LAYER 24
+#define GLOVES_LAYER 25
 /// Shoes layer
-#define SHOES_LAYER 23
+#define SHOES_LAYER 24
 /// Layer for masks that are worn below ears and eyes (like Balaclavas) (layers below hair, use flagsinv=HIDEHAIR as needed)
-#define LOW_FACEMASK_LAYER 22
+#define LOW_FACEMASK_LAYER 23
 /// Ears layer (Spessmen have ears? Wow)
-#define EARS_LAYER 21
+#define EARS_LAYER 22
 /// Layer for neck apperal that should appear below the suit slot (like neckties)
-#define LOW_NECK_LAYER 20
+#define LOW_NECK_LAYER 21
 /// Suit layer (armor, coats, etc.)
-#define SUIT_LAYER 19
+#define SUIT_LAYER 20
 /// Glasses layer
-#define GLASSES_LAYER 18
+#define GLASSES_LAYER 19
 /// Belt layer
-#define BELT_LAYER 17 //Possible make this an overlay of somethign required to wear a belt?
+#define BELT_LAYER 18 //Possible make this an overlay of somethign required to wear a belt?
 /// Suit storage layer (tucking a gun or baton underneath your armor)
-#define SUIT_STORE_LAYER 16
+#define SUIT_STORE_LAYER 17
 ///  Neck layer (for wearing ties and bedsheets)
-#define NECK_LAYER 15
+#define NECK_LAYER 16
 /// Back layer (for backpacks and equipment on your back)
-#define BACK_LAYER 14
+#define BACK_LAYER 15
 /// Hair layer (mess with the fro and you got to go!)
-#define HAIR_LAYER 13 //TODO: make part of head layer?
+#define HAIR_LAYER 14 //TODO: make part of head layer?
 /// Facemask layer (gas masks, breath masks, etc.)
-#define FACEMASK_LAYER 12
+#define FACEMASK_LAYER 13
 /// Head layer (hats, helmets, etc.)
-#define HEAD_LAYER 11
+#define HEAD_LAYER 12
 // Hair that layers out above clothing, including hats (high ponytails and such)
-#define OUTER_HAIR_LAYER 10
+#define OUTER_HAIR_LAYER 11
 /// Handcuff layer (when your hands are cuffed)
-#define HANDCUFF_LAYER 9
+#define HANDCUFF_LAYER 10
 /// Legcuff layer (when your feet are cuffed)
-#define LEGCUFF_LAYER 8
+#define LEGCUFF_LAYER 9
 /// Hands layer (for the actual hand, not the arm... I think?)
-#define HANDS_LAYER 7
+#define HANDS_LAYER 8
 /// Body front layer. Usually used for mutant bodyparts that need to be in front of stuff (e.g. cat ears)
-#define BODY_FRONT_LAYER 6
+#define BODY_FRONT_LAYER 7
 // For the special glasses that actually require to be above the hair (e.g. lifted welding goggles)
-#define ABOVE_BODY_FRONT_GLASSES_LAYER 5
+#define ABOVE_BODY_FRONT_GLASSES_LAYER 6
 // For the rare cases where something on the head needs to be above everything else (e.g. flowers)
-#define ABOVE_BODY_FRONT_HEAD_LAYER 4
+#define ABOVE_BODY_FRONT_HEAD_LAYER 5
 /// Blood cult ascended halo layer, because there's currently no better solution for adding/removing
-#define HALO_LAYER 3
+#define HALO_LAYER 4
 /// Typing layer for the typing indicator
-#define TYPING_LAYER 2
+#define TYPING_LAYER 3
+/// VoIP layer for the voice chat indicator
+#define VOIP_LAYER 2
 /// The highest most layer for mob overlays
 #define HIGHEST_LAYER 1
 

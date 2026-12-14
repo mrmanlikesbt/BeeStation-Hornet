@@ -134,4 +134,10 @@
 /datum/preference/numeric/volume/sound_weather_volume/apply_to_client(client/client, value)
 	SET_CHANNEL_VOLUME_FROM_PREF(client, CHANNEL_WEATHER, value)
 
+/datum/preference/numeric/volume/voip
+	category = PREFERENCE_CATEGORY_GAME_PREFERENCES
+	db_key = "sound_voip_volume"
+	preference_type = PREFERENCE_PLAYER
+	disable_serialization = TRUE
+
 #undef SET_CHANNEL_VOLUME_FROM_PREF

@@ -74,6 +74,8 @@ GLOBAL_LIST_INIT(admin_verbs_admin, list(
 	/client/proc/fax_panel, /*send a paper to fax*/
 	/datum/admins/proc/display_tags,
 	/client/proc/modify_antag_tokens,
+	/datum/admins/proc/toggle_global_voip,
+	/datum/admins/proc/mute_voip_player,
 ))
 GLOBAL_PROTECT(admin_verbs_admin)
 

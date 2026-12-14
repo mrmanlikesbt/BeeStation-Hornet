@@ -55,6 +55,15 @@ export const sound_instruments_volume: Feature<number> = {
   important: true,
 };
 
+export const sound_voip_volume: Feature<number> = {
+  name: 'Voice chat volume',
+  category: 'SOUND',
+  subcategory: 'IC',
+  description: 'Volume of players.',
+  component: FeatureSliderInput,
+  important: true,
+};
+
 export const sound_lobby_volume: Feature<number> = {
   name: 'Lobby music volume',
   category: 'SOUND',

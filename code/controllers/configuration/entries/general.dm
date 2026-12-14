@@ -683,3 +683,8 @@
 /// If enabled, all Debugger.enabled checks are also satisfied by this config.
 /// For example: sending runtimes to chat, muting lobby music, etc.
 /datum/config_entry/flag/mimic_debugger
+
+/datum/config_entry/string/voip_server
+	config_entry_value = "http://localhost:8765"
+
+/datum/config_entry/flag/enable_voip
