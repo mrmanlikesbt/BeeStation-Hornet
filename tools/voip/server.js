@@ -76,6 +76,7 @@ fs.mkdirSync(outDir, { recursive: true });
 const staticFiles = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/voip.js': ['voip.js', 'text/javascript; charset=utf-8'],
+  '/style.css': ['style.css', 'text/css; charset=utf-8'],
   '/bee.svg': ['bee.svg', 'image/svg+xml'],
   '/aldotheapache.ttf': ['aldotheapache.ttf', 'font/ttf'],
 };
