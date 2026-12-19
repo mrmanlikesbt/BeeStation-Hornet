@@ -15,7 +15,7 @@
  *   default: number of CPU threads
  *
  * quality <n> - vorbis quality. -1 to 10
- *   default: 0 (~24kbps 16kHz mono)
+ *   default: -1 (16kbps 16kHz mono)
  *
  * cert <file> key <file> - serve HTTPS. Browsers only allow the mic on https or localhost,
  *   so players connecting remotely need this (or a reverse proxy in front that does TLS, see trust-proxy).
@@ -42,7 +42,7 @@ const outDir = path.resolve(
 );
 const ffmpegPath = args.ffmpeg || 'ffmpeg';
 const maxEncoders = Number(args.encoders || os.availableParallelism());
-const quality = String(args.quality ?? 0);
+const quality = String(args.quality ?? -1);
 const publicDir = path.join(__dirname, 'public');
 const MAX_CHUNK_BYTES = 256 * 1024;
 // A chunk that waited this long for an encoder is stale: playing it would only add delay
