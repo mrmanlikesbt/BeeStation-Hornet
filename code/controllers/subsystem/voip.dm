@@ -123,9 +123,6 @@ SUBSYSTEM_DEF(voip)
  * Checks if the speaker can actually talk, and if they can, plays their voice.
  */
 /datum/voip_session/proc/try_play_chunk(chunk_path, ip_origin)
-	if(stored_ip != ip_origin)
-		return
-
 	var/mob/speaker_mob = speaker?.mob
 	if(!speaker_mob)
 		return
